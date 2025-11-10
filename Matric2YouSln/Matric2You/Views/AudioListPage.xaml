@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Matric2You.Views.AudioListPage"
+             xmlns:viewmodels="clr-namespace:Matric2You.ViewModels"
+             xmlns:models="clr-namespace:Matric2You.Models"
+             Title="Audio Files"
+             x:DataType="viewmodels:AudioListViewModel">
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+
+        <!-- Search Bar -->
+        <Border Grid.Row="0" 
+                Margin="0,0,0,10"
+                StrokeThickness="1"
+                Stroke="#E0E0E0"
+                BackgroundColor="White">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="25"/>
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <SearchBar Grid.Column="0"
+                          Placeholder="Search audio files..."
+                          Text="{Binding SearchText}"
+                          SearchCommand="{Binding SearchCommand}"
+                          BackgroundColor="Transparent"/>
+
+                <Button Grid.Column="1"
+                       Text="🔍"
+                       Command="{Binding SearchCommand}"
+                       BackgroundColor="Transparent"
+                       Margin="0,0,10,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Audio Files List -->
+        <RefreshView Grid.Row="1"
+                    IsRefreshing="{Binding IsLoading}"
+                    Command="{Binding RefreshCommand}">
+
+            <CollectionView ItemsSource="{Binding AudioFiles}"
+                           SelectionMode="Single"
+                           SelectedItem="{Binding SelectedAudio}"
+                           SelectionChanged="OnAudioSelected">
+
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="20" 
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center">
+                        <Label Text="🎵" 
+                              FontSize="48"
+                              HorizontalOptions="Center"/>
+                        <Label Text="No audio files found" 
+                              FontSize="18"
+                              HorizontalOptions="Center"
+                              TextColor="Gray"/>
+                        <Label Text="Audio files will appear here once they're added" 
+                              FontSize="14"
+                              HorizontalOptions="Center"
+                              TextColor="LightGray"
+                              Margin="0,5,0,0"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,5"
+                               Padding="12"
+                               BackgroundColor="White"
+                               StrokeThickness="1"
+                               Stroke="#E0E0E0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+
+                            <Grid ColumnDefinitions="80,*,Auto" 
+                                 ColumnSpacing="12">
+
+                                <!-- Audio Icon -->
+                                <Border Grid.Column="0"
+                                       WidthRequest="80"
+                                       HeightRequest="60"
+                                       BackgroundColor="#F5F5F5">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8"/>
+                                    </Border.StrokeShape>
+
+                                    <Label Text="🎵" 
+                                          FontSize="30"
+                                          HorizontalOptions="Center"
+                                          VerticalOptions="Center"/>
+                                </Border>
+
+                                <!-- Audio Info -->
+                                <StackLayout Grid.Column="1" 
+                                           Spacing="3"
+                                           VerticalOptions="Center">
+                                    <Label Text="{Binding Title}"
+                                          FontSize="15"
+                                          FontAttributes="Bold"
+                                          TextColor="#333333"
+                                          LineBreakMode="TailTruncation"
+                                          MaxLines="2"/>
+
+                                    <Label Text="{Binding Lesson.Title, StringFormat='📖 {0}'}"
+                                          FontSize="12"
+                                          TextColor="#666666"
+                                          LineBreakMode="TailTruncation"/>
+
+                                    <Label Text="{Binding Description}"
+                                          FontSize="12"
+                                          TextColor="Gray"
+                                          LineBreakMode="TailTruncation"
+                                          MaxLines="2"/>
+                                </StackLayout>
+
+                                <!-- Play Icon -->
+                                <Label Grid.Column="2"
+                                      Text="▶"
+                                      FontSize="20"
+                                      TextColor="#4CAF50"
+                                      VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="1"
+                          IsRunning="{Binding IsLoading}"
+                          IsVisible="{Binding IsLoading}"
+                          Color="#4CAF50"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

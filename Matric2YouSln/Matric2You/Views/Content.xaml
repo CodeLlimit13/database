@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Matric2You.Models"
+             x:Class="Matric2You.Views.Content"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#0F1115">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="15,10" ColumnDefinitions="Auto,*,Auto">
+            <VerticalStackLayout Spacing="0" VerticalOptions="Start">
+                <!-- User name -->
+                <Label Text="Matric2You"
+                       FontSize="Large"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Start"
+                       Margin="0"/>
+            </VerticalStackLayout>
+
+            <!-- Profile button -->
+            <Border Grid.Column="2" 
+                    Padding="0"
+                    Stroke="#1d222a"  
+                    BackgroundColor="Transparent"
+                    StrokeShape="60">
+                <ImageButton Source="dotnet_bot.png"
+                            HeightRequest="80"
+                            WidthRequest="80"
+                            CornerRadius="60"/>
+            </Border>
+        </Grid>
+
+        <!-- Main Content Area with Videos and Audio -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="15" Spacing="20">
+
+                <!-- Videos Section Header -->
+                <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,5">
+                    <Label Text="📹 Learning Videos" 
+                           Grid.Column="0"
+                           FontSize="20" 
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           VerticalOptions="Center"/>
+
+                    <Button Text="View All"
+                            Grid.Column="1"
+                            Clicked="OnViewAllVideosClicked"
+                            BackgroundColor="Transparent"
+                            TextColor="#4A9EFF"
+                            FontSize="14"
+                            Padding="10,0"/>
+                </Grid>
+
+                <!-- Videos Horizontal Scroll -->
+                <CollectionView x:Name="VideosCollectionView"
+                               ItemsLayout="HorizontalList"
+                               HeightRequest="220"
+                               SelectionMode="Single"
+                               SelectionChanged="OnVideoSelected">
+
+                    <CollectionView.EmptyView>
+                        <StackLayout Padding="20" 
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center">
+                            <Label Text="📹" 
+                                  FontSize="48"
+                                  TextColor="#666"
+                                  HorizontalOptions="Center"/>
+                            <Label Text="No videos available" 
+                                  FontSize="14"
+                                  TextColor="#666"
+                                  HorizontalOptions="Center"
+                                  Margin="0,5,0,0"/>
+                        </StackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Videos">
+                            <Border Margin="5,0"
+                                   Padding="0"
+                                   WidthRequest="280"
+                                   BackgroundColor="#1A1D24"
+                                   StrokeThickness="1"
+                                   Stroke="#2A2D34">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12"/>
+                                </Border.StrokeShape>
+
+                                <Grid RowDefinitions="160,*">
+
+                                    <!-- Video Thumbnail -->
+                                    <Border Grid.Row="0"
+                                           BackgroundColor="#252830">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="12,12,0,0"/>
+                                        </Border.StrokeShape>
+
+                                        <Grid>
+                                            <!-- Gradient overlay -->
+                                            <BoxView BackgroundColor="#000000" 
+                                                    Opacity="0.3"/>
+
+                                            <!-- Play button icon -->
+                                            <Border WidthRequest="60"
+                                                   HeightRequest="60"
+                                                   BackgroundColor="#4A9EFF"
+                                                   Opacity="0.9"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="30"/>
+                                                </Border.StrokeShape>
+                                                <Label Text="▶" 
+                                                      FontSize="28"
+                                                      TextColor="White"
+                                                      HorizontalOptions="Center"
+                                                      VerticalOptions="Center"
+                                                      Margin="4,0,0,0"/>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Video Info -->
+                                    <StackLayout Grid.Row="1" 
+                                               Padding="12"
+                                               Spacing="5">
+                                        <Label Text="{Binding Title}"
+                                              FontSize="15"
+                                              FontAttributes="Bold"
+                                              TextColor="White"
+                                              LineBreakMode="TailTruncation"
+                                              MaxLines="2"/>
+
+                                        <Label Text="{Binding Lesson.Title, StringFormat='📖 {0}'}"
+                                              FontSize="12"
+                                              TextColor="#999"
+                                              LineBreakMode="TailTruncation"
+                                              IsVisible="{Binding Lesson, Converter={StaticResource IsNotNullConverter}}"/>
+                                    </StackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Loading Indicator -->
+                <ActivityIndicator x:Name="LoadingIndicator"
+                                  IsRunning="False"
+                                  IsVisible="False"
+                                  Color="#4A9EFF"
+                                  HeightRequest="40"
+                                  HorizontalOptions="Center"
+                                  Margin="0,20,0,0"/>
+
+                <!-- Featured Section (Example - Add your other content here) -->
+                <StackLayout Spacing="10" Margin="0,20,0,0">
+                    <Label Text="📚 Featured Content" 
+                           FontSize="20" 
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                    <!-- Add your other content sections here -->
+                    <Border Padding="15"
+                           BackgroundColor="#1A1D24"
+                           StrokeThickness="1"
+                           Stroke="#2A2D34">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+
+                        <Label Text="Your other content goes here..."
+                              TextColor="#999"
+                              HorizontalOptions="Center"
+                              VerticalOptions="Center"
+                              Padding="20"/>
+                    </Border>
+                </StackLayout>
+
+                <!-- Audio Section (moved inside ScrollView) -->
+                <StackLayout Spacing="10" Margin="0,20,0,0">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,5">
+                        <Label Text="🎵 Learning Audio" 
+                               Grid.Column="0"
+                               FontSize="20" 
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               VerticalOptions="Center"/>
+
+                        <Button Text="View All"
+                                Grid.Column="1"
+                                Clicked="OnViewAllAudioClicked"
+                                BackgroundColor="Transparent"
+                                TextColor="#4CAF50"
+                                FontSize="14"
+                                Padding="10,0"/>
+                    </Grid>
+
+                    <!-- Audio Horizontal Scroll -->
+                    <CollectionView x:Name="AudioCollectionView"
+                                   ItemsLayout="HorizontalList"
+                                   HeightRequest="180"
+                                   SelectionMode="Single"
+                                   SelectionChanged="OnAudioSelected">
+
+                        <CollectionView.EmptyView>
+                            <StackLayout Padding="20" 
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center">
+                                <Label Text="🎵" 
+                                      FontSize="48"
+                                      TextColor="#666"
+                                      HorizontalOptions="Center"/>
+                                <Label Text="No audio files available" 
+                                      FontSize="14"
+                                      TextColor="#666"
+                                      HorizontalOptions="Center"/>
+                            </StackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="5,0"
+                                       Padding="0"
+                                       WidthRequest="250"
+                                       BackgroundColor="#1A1D24"
+                                       StrokeThickness="1"
+                                       Stroke="#2A2D34">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12"/>
+                                    </Border.StrokeShape>
+
+                                    <Grid RowDefinitions="120,*">
+
+                                        <!-- Audio Icon -->
+                                        <Border Grid.Row="0"
+                                               BackgroundColor="#4CAF50">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="12,12,0,0"/>
+                                            </Border.StrokeShape>
+
+                                            <Label Text="🎵" 
+                                                  FontSize="60"
+                                                  TextColor="White"
+                                                  HorizontalOptions="Center"
+                                                  VerticalOptions="Center"/>
+                                        </Border>
+
+                                        <!-- Audio Info -->
+                                        <StackLayout Grid.Row="1" 
+                                                   Padding="12"
+                                                   Spacing="5">
+                                            <Label Text="{Binding Title}"
+                                                  FontSize="15"
+                                                  FontAttributes="Bold"
+                                                  TextColor="White"
+                                                  LineBreakMode="TailTruncation"
+                                                  MaxLines="2"/>
+
+                                            <Label Text="{Binding Lesson.Title, StringFormat='📖 {0}'}"
+                                                  FontSize="12"
+                                                  TextColor="#999"
+                                                  LineBreakMode="TailTruncation"/>
+                                        </StackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navigation -->
+        <Grid Grid.Row="2" 
+              BackgroundColor="#0F1115"
+              HeightRequest="60"
+              Padding="10,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Add your bottom navigation buttons here -->
+            <Button Grid.Column="0"
+                   Text="🏠"
+                   FontSize="24"
+                   BackgroundColor="Transparent"
+                   TextColor="White"/>
+
+            <Button Grid.Column="1"
+                   Text="📹"
+                   FontSize="24"
+                   BackgroundColor="Transparent"
+                   TextColor="#4A9EFF"
+                   Clicked="OnViewAllVideosClicked"/>
+
+            <Button Grid.Column="2"
+                   Text="👤"
+                   FontSize="24"
+                   BackgroundColor="Transparent"
+                   TextColor="White"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>

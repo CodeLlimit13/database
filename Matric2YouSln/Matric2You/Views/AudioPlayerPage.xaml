@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="Matric2You.Views.AudioPlayerPage"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*,Auto" 
+          Padding="0">
+
+        <!-- Audio Visualizer/Icon -->
+        <Border Grid.Row="0"
+               BackgroundColor="#4CAF50"
+               HeightRequest="250">
+
+            <Grid>
+                <!-- Gradient overlay -->
+                <BoxView BackgroundColor="#000000" 
+                        Opacity="0.2"/>
+
+                <!-- Audio Icon -->
+                <Label Text="🎵" 
+                      FontSize="100"
+                      TextColor="White"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Audio Details -->
+        <ScrollView Grid.Row="1" 
+                   Padding="15">
+            <StackLayout Spacing="15">
+
+                <!-- Audio Player -->
+                <Border BackgroundColor="#F5F5F5"
+                       Padding="15"
+                       Margin="0,10,0,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Border.StrokeShape>
+
+                    <toolkit:MediaElement x:Name="mediaElement"
+                                         Source="{Binding FilePath}"
+                                         ShouldAutoPlay="False"
+                                         ShouldShowPlaybackControls="True"
+                                         HeightRequest="80"
+                                         HorizontalOptions="Fill"/>
+                </Border>
+
+                <!-- Title -->
+                <Label Text="{Binding Title}"
+                      FontSize="20"
+                      FontAttributes="Bold"
+                      TextColor="#333333"/>
+
+                <!-- Lesson and Topic Info -->
+                <Border Stroke="#E0E0E0"
+                      StrokeShape="8"
+                      Padding="12"
+                      BackgroundColor="#F8F9FA">
+                    <StackLayout Spacing="8">
+                        <Label Text="{Binding Lesson.Topic.Title, StringFormat='📚 Topic: {0}'}"
+                              FontSize="14"
+                              TextColor="#666666"/>
+
+                        <Label Text="{Binding Lesson.Title, StringFormat='📖 Lesson: {0}'}"
+                              FontSize="14"
+                              TextColor="#666666"/>
+                    </StackLayout>
+                </Border>
+
+                <!-- Description -->
+                <StackLayout Spacing="5">
+                    <Label Text="Description"
+                          FontSize="16"
+                          FontAttributes="Bold"
+                          TextColor="#333333"/>
+
+                    <Label Text="{Binding Description}"
+                          FontSize="14"
+                          TextColor="#666666"
+                          LineBreakMode="WordWrap"/>
+                </StackLayout>
+
+                <!-- File Info -->
+                <Border Stroke="#E0E0E0"
+                      StrokeShape="8"
+                      Padding="12"
+                      BackgroundColor="#F8F9FA">
+                    <StackLayout Spacing="5">
+                        <Label Text="Audio Information"
+                              FontSize="14"
+                              FontAttributes="Bold"
+                              TextColor="#333333"/>
+
+                        <Label Text="{Binding FilePath, StringFormat='Path: {0}'}"
+                              FontSize="12"
+                              TextColor="#666666"
+                              LineBreakMode="TailTruncation"/>
+                    </StackLayout>
+                </Border>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Control Buttons -->
+        <Grid Grid.Row="2" 
+              ColumnDefinitions="*,*"
+              Padding="15,10"
+              ColumnSpacing="10"
+              BackgroundColor="White">
+
+            <Button Grid.Column="0"
+                   Text="⏪ Previous"
+                   BackgroundColor="#6C757D"
+                   TextColor="White"
+                   CornerRadius="8"
+                   Clicked="OnPreviousClicked"/>
+
+            <Button Grid.Column="1"
+                   Text="Next ⏩"
+                   BackgroundColor="#4CAF50"
+                   TextColor="White"
+                   CornerRadius="8"
+                   Clicked="OnNextClicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>

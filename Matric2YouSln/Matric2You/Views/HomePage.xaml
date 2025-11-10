@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Matric2You.Views.HomePage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#0F1115">
+
+<Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+    <Grid Grid.Row="0" Padding="15,10" ColumnDefinitions="Auto,*,Auto">  
+                <VerticalStackLayout Spacing="0" VerticalOptions="Start">
+                    <!-- User name -->
+                    <Label Text="Matric2You"
+                        FontSize="Large"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalOptions="Start"
+                        Margin="0"/> 
+                </VerticalStackLayout>
+            <!-- Profile button -->
+            <Border Grid.Column="2"
+                    Stroke="#1d222a"
+                    Background="Transparent"
+                    StrokeThickness="1"
+                    HeightRequest="80"
+                    WidthRequest="80"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    StrokeShape="RoundRectangle 40">
+                <ImageButton Source="dotnet_bot.png"
+                 HeightRequest="80"
+                 WidthRequest="80"
+                 BackgroundColor="Transparent"/>
+            </Border>
+        </Grid>
+    
+
+
+
+
+
+
+
+    <Grid Grid.Row="2" 
+        BackgroundColor="#0F1115"
+        HeightRequest="60">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            
+    </Grid>
+</Grid>
+</ContentPage>

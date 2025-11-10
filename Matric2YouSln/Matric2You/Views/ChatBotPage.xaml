@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Matric2You.Views.ChatBotPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#0F1115">
+
+    <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,Auto">
+
+        <!-- Messages list -->
+        <CollectionView Grid.Row="0" Grid.ColumnSpan="2"
+                        ItemsSource="{Binding Messages}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding .}" TextColor="White" Padding="10"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Input bar at bottom -->
+        <Entry Grid.Row="1" Grid.Column="0"
+               Text="{Binding UserInput}" TextColor="White"
+               Placeholder="Type your message..."
+               VerticalOptions="Center"
+               Margin="10" />
+
+        <Button Grid.Row="1" Grid.Column="1"
+                Text="Send"
+                Command="{Binding SendMessageCommand}"
+                VerticalOptions="Center"
+                Margin="10" />
+    </Grid>
+</ContentPage>
